@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوافذ للتدريب المهني - المدونة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* أنماط خاصة بصفحة المدونة */
+        .blog-hero {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .blog-hero p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .blog-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .blog-main {
+            flex: 3;
+        }
+        
+        .blog-sidebar {
+            flex: 1;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .blog-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.05);
+        }
+        
+        .blog-content {
+            padding: 20px;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: rgba(30, 136, 229, 0.1);
+            color: var(--primary-color);
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-title {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+        
+        .blog-excerpt {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--light-text);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+        
+        .blog-meta i {
+            margin-left: 5px;
+        }
+        
+        .blog-pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            margin: 0 5px;
+            border-radius: 5px;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+        
+        .pagination-item:hover,
+        .pagination-item.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .widget-title {
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .search-form {
+            display: flex;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px 0 0 5px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .search-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .category-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        .category-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .category-list a {
+            color: var(--text-color);
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .category-list a:hover {
+            color: var(--primary-color);
+        }
+        
+        .category-count {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .popular-posts {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .popular-post {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        .popular-post:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .post-thumb {
+            width: 80px;
+            height: 60px;
+            margin-left: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .post-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .post-info h4 {
+            margin: 0 0 5px;
+            font-size: 0.9rem;
+        }
+        
+        .post-info a {
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+        
+        .post-info a:hover {
+            color: var(--primary-color);
+        }
+        
+        .post-date {
+            font-size: 0.8rem;
+            color: var(--light-text);
+        }
+        
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            padding: 5px 12px;
+            background-color: var(--light-bg);
+            border-radius: 5px;
+            color: var(--light-text);
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .resources-section {
+            margin-bottom: 50px;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .resource-title {
+            margin: 0 0 10px;
+            color: var(--text-color);
+        }
+        
+        .resource-description {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .blog-container {
+                flex-direction: column;
+            }
+            
+            .blog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- القائمة العلوية -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo-nawafeth-3d-new.svg" alt="نوافذ للتدريب المهني" class="logo-img"></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من أنا</a></li>
+                    <li><a href="courses.html">الدورات</a></li>
+                    <li><a href="booking.html">حجز حصة</a></li>
+                    <li><a href="testimonials.html">آراء الطلاب</a></li>
+                    <li><a href="blog.html" class="active">المدونة</a></li>
+                    <li><a href="contact.html">تواصل معي</a></li>
+                </ul>
+            </nav>
+            <div class="language-switch">
+                <a href="blog.html" class="active">العربية</a>
+                <span>|</span>
+                <a href="blog-de.html">Deutsch</a>
+                <span>|</span>
+                <a href="blog-en.html">English</a>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم المدونة الرئيسي -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>المدونة والموارد التعليمية</h1>
+            <p>مقالات، نصائح، وموارد مجانية لمساعدتك في رحلة تعلم اللغة الألمانية</p>
+        </div>
+    </section>
+
+    <!-- محتوى المدونة -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-container">
+                <div class="blog-main">
+                    <div class="blog-grid">
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://via.placeholder.com/600x400" alt="قواعد اللغة الألمانية">
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">قواعد</span>
+                                <h3 class="blog-title">أهم 10 قواعد في اللغة الألمانية للمبتدئين</h3>
+                                <p class="blog-excerpt">تعرف على أهم القواعد الأساسية التي يجب على كل مبتدئ في اللغة الألمانية معرفتها، مع أمثلة توضيحية وتمارين تطبيقية.</p>
+                                <a href="#" class="btn secondary-btn">اقرأ المزيد</a>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> 15 يناير 2023</span>
+                                    <span><i class="far fa-eye"></i> 1250 مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://via.placeholder.com/600x400" alt="مفردات ألمانية">
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">مفردات</span>
+                                <h3 class="blog-title">100 كلمة ألمانية يجب عليك حفظها</h3>
+                                <p class="blog-excerpt">قائمة بأهم 100 كلمة في اللغة الألمانية مع النطق والأمثلة، ستساعدك هذه الكلمات في التواصل اليومي بشكل أفضل.</p>
+                                <a href="#" class="btn secondary-btn">اقرأ المزيد</a>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> 5 فبراير 2023</span>
+                                    <span><i class="far fa-eye"></i> 980 مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://via.placeholder.com/600x400" alt="نصائح لتعلم الألمانية">
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">نصائح</span>
+                                <h3 class="blog-title">5 طرق فعالة لتعلم اللغة الألمانية بسرعة</h3>
+                                <p class="blog-excerpt">استراتيجيات وتقنيات مثبتة علمياً لتسريع عملية تعلم اللغة الألمانية، مع خطة دراسية أسبوعية مقترحة.</p>
+                                <a href="#" class="btn secondary-btn">اقرأ المزيد</a>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> 20 مارس 2023</span>
+                                    <span><i class="far fa-eye"></i> 1540 مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://via.placeholder.com/600x400" alt="امتحان TestDaF">
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">امتحانات</span>
+                                <h3 class="blog-title">دليل شامل لاجتياز امتحان TestDaF</h3>
+                                <p class="blog-excerpt">كل ما تحتاج معرفته عن امتحان TestDaF، من هيكل الامتحان إلى استراتيجيات الإجابة ونصائح للحصول على درجة عالية.</p>
+                                <a href="#" class="btn secondary-btn">اقرأ المزيد</a>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> 8 أبريل 2023</span>
+                                    <span><i class="far fa-eye"></i> 2100 مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://via.placeholder.com/600x400" alt="الثقافة الألمانية">
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">ثقافة</span>
+                                <h3 class="blog-title">10 عادات ألمانية يجب أن تعرفها قبل زيارة ألمانيا</h3>
+                                <p class="blog-excerpt">تعرف على العادات والتقاليد الألمانية المهمة التي ستساعدك على الاندماج بسهولة في المجتمع الألماني.</p>
+                                <a href="#" class="btn secondary-btn">اقرأ المزيد</a>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> 17 مايو 2023</span>
+                                    <span><i class="far fa-eye"></i> 890 مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://via.placeholder.com/600x400" alt="تطبيقات تعلم الألمانية">
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">تقنية</span>
+                                <h3 class="blog-title">أفضل 7 تطبيقات لتعلم اللغة الألمانية في 2023</h3>
+                                <p class="blog-excerpt">مراجعة شاملة لأفضل التطبيقات والأدوات التكنولوجية التي يمكن أن تساعدك في تعلم اللغة الألمانية بطريقة فعالة.</p>
+                                <a href="#" class="btn secondary-btn">اقرأ المزيد</a>
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> 3 يونيو 2023</span>
+                                    <span><i class="far fa-eye"></i> 1320 مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-pagination">
+                        <a href="#" class="pagination-item active">1</a>
+                        <a href="#" class="pagination-item">2</a>
+                        <a href="#" class="pagination-item">3</a>
+                        <a href="#" class="pagination-item"><i class="fas fa-chevron-left"></i></a>
+                    </div>
+                </div>
+                
+                <div class="blog-sidebar">
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">بحث</h3>
+                        <form class="search-form">
+                            <input type="text" class="search-input" placeholder="ابحث هنا...">
+                            <button type="submit" class="search-button"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">التصنيفات</h3>
+                        <ul class="category-list">
+                            <li><a href="#">قواعد <span class="category-count">12</span></a></li>
+                            <li><a href="#">مفردات <span class="category-count">9</span></a></li>
+                            <li><a href="#">نصائح <span class="category-count">15</span></a></li>
+                            <li><a href="#">امتحانات <span class="category-count">7</span></a></li>
+                            <li><a href="#">ثقافة <span class="category-count">5</span></a></li>
+                            <li><a href="#">تقنية <span class="category-count">3</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">المقالات الشائعة</h3>
+                        <ul class="popular-posts">
+                            <li class="popular-post">
+                                <div class="post-thumb">
+                                    <img src="https://via.placeholder.com/100x80" alt="مقال شائع">
+                                </div>
+                                <div class="post-info">
+                                    <h4><a href="#">كيف تتقن نطق الحروف الألمانية الصعبة</a></h4>
+                                    <span class="post-date">10 يوليو 2023</span>
+                                </div>
+                            </li>
+                            <li class="popular-post">
+                                <div class="post-thumb">
+                                    <img src="https://via.placeholder.com/100x80" alt="مقال شائع">
+                                </div>
+                                <div class="post-info">
+                                    <h4><a href="#">الفرق بين der, die, das: دليل مبسط</a></h4>
+                                    <span class="post-date">22 يونيو 2023</span>
+                                </div>
+                            </li>
+                            <li class="popular-post">
+                                <div class="post-thumb">
+                                    <img src="https://via.placeholder.com/100x80" alt="مقال شائع">
+                                </div>
+                                <div class="post-info">
+                                    <h4><a href="#">أفضل المسلسلات الألمانية لتحسين مهارة الاستماع</a></h4>
+                                    <span class="post-date">5 مايو 2023</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">الوسوم</h3>
+                        <div class="tag-cloud">
+                            <a href="#" class="tag">قواعد</a>
+                            <a href="#" class="tag">مفردات</a>
+                            <a href="#" class="tag">نطق</a>
+                            <a href="#" class="tag">محادثة</a>
+                            <a href="#" class="tag">TestDaF</a>
+                            <a href="#" class="tag">Goethe</a>
+                            <a href="#" class="tag">مبتدئين</a>
+                            <a href="#" class="tag">متقدم</a>
+                            <a href="#" class="tag">تطبيقات</a>
+                            <a href="#" class="tag">نصائح</a>
+                            <a href="#" class="tag">ثقافة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموارد التعليمية -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>موارد تعليمية مجانية</h2>
+                <p>مجموعة من الموارد المجانية لمساعدتك في رحلة تعلم اللغة الألمانية</p>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3 class="resource-title">قائمة المفردات الأساسية</h3>
+                    <p class="resource-description">ملف PDF يحتوي على أكثر من 500 كلمة ألمانية أساسية مع الترجمة والنطق.</p>
+                    <a href="#" class="btn secondary-btn">تحميل</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="resource-title">ملخص قواعد A1-A2</h3>
+                    <p class="resource-description">ملخص شامل لجميع قواعد المستويين A1 و A2 مع أمثلة توضيحية.</p>
+                    <a href="#" class="btn secondary-btn">تحميل</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3 class="resource-title">تمارين استماع</h3>
+                    <p class="resource-description">مجموعة من تمارين الاستماع للمستويات المختلفة مع نصوص وأسئلة.</p>
+                    <a href="#" class="btn secondary-btn">استماع</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="resource-title">اختبارات تحديد المستوى</h3>
+                    <p class="resource-description">اختبارات مجانية لتحديد مستواك في اللغة الألمانية من A1 إلى C1.</p>
+                    <a href="#" class="btn secondary-btn">ابدأ الاختبار</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3 class="resource-title">فيديوهات تعليمية</h3>
+                    <p class="resource-description">سلسلة من الفيديوهات التعليمية لشرح أهم مواضيع اللغة الألمانية.</p>
+                    <a href="#" class="btn secondary-btn">مشاهدة</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="resource-title">نماذج امتحانات</h3>
+                    <p class="resource-description">نماذج امتحانات سابقة لامتحانات Goethe و TestDaF مع الإجابات.</p>
+                    <a href="#" class="btn secondary-btn">تحميل</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>هل تريد الحصول على موارد تعليمية حصرية؟</h2>
+                <p>اشترك في النشرة البريدية للحصول على موارد تعليمية حصرية ونصائح أسبوعية لتعلم اللغة الألمانية</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit" class="btn primary-btn">اشترك الآن</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>مدرس اللغة الألمانية</h3>
+                    <p>تعلم الألمانية بطريقة فعالة وممتعة</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">من أنا</a></li>
+                        <li><a href="courses.html">الدورات</a></li>
+                        <li><a href="booking.html">حجز حصة</a></li>
+                        <li><a href="testimonials.html">آراء الطلاب</a></li>
+                        <li><a href="blog.html">المدونة</a></li>
+                        <li><a href="contact.html">تواصل معي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معي</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:info@example.com">info@example.com</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/1234567890">+123 456 7890</a></li>
+                        <li><i class="fab fa-telegram"></i> <a href="https://t.me/username">@username</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>تابعني على</h4>
+                    <div class="social-icons">
+                        <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2023</span> جميع الحقوق محفوظة | مدرس اللغة الألمانية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

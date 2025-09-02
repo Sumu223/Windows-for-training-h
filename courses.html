@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوافذ للتدريب المهني - الدورات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* أنماط خاصة بصفحة الدورات */
+        .courses-hero {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        
+        .courses-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .courses-hero p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .course-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .course-content {
+            padding: 20px;
+        }
+        
+        .course-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .course-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .course-meta-item i {
+            color: var(--secondary-color);
+        }
+        
+        .course-description {
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .course-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .course-details-section {
+            padding: 80px 0;
+        }
+        
+        .course-details {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .course-details h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .details-list {
+            margin-bottom: 20px;
+        }
+        
+        .details-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .details-list li i {
+            color: var(--secondary-color);
+            margin-left: 10px;
+            margin-top: 5px;
+        }
+        
+        .course-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .course-table th,
+        .course-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .course-table th {
+            background-color: var(--light-bg);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .course-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .faq-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .accordion-item {
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background-color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .accordion-header h3 {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .accordion-header i {
+            transition: var(--transition);
+        }
+        
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-content-inner {
+            padding: 0 0 20px;
+            color: var(--light-text);
+        }
+        
+        .accordion-item.active .accordion-header {
+            background-color: var(--light-bg);
+        }
+        
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+        
+        @media (max-width: 768px) {
+            .courses-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .course-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+            }
+            
+            .course-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- القائمة العلوية -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo-nawafeth-3d-new.svg" alt="نوافذ للتدريب المهني" class="logo-img"></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من أنا</a></li>
+                    <li><a href="courses.html" class="active">الدورات</a></li>
+                    <li><a href="booking.html">حجز حصة</a></li>
+                    <li><a href="testimonials.html">آراء الطلاب</a></li>
+                    <li><a href="blog.html">المدونة</a></li>
+                    <li><a href="contact.html">تواصل معي</a></li>
+                </ul>
+            </nav>
+            <div class="language-switch">
+                <a href="courses.html" class="active">العربية</a>
+                <span>|</span>
+                <a href="courses-de.html">Deutsch</a>
+                <span>|</span>
+                <a href="courses-en.html">English</a>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الدورات الرئيسي -->
+    <section class="courses-hero">
+        <div class="container">
+            <h1>دورات اللغة الألمانية</h1>
+            <p>اختر من بين مجموعة متنوعة من الدورات المصممة لتلبية احتياجاتك ومستواك وأهدافك في تعلم اللغة الألمانية</p>
+            
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">جميع الدورات</button>
+                <button class="filter-btn" data-filter="beginner">للمبتدئين</button>
+                <button class="filter-btn" data-filter="intermediate">للمستوى المتوسط</button>
+                <button class="filter-btn" data-filter="advanced">للمستوى المتقدم</button>
+                <button class="filter-btn" data-filter="exam">التحضير للامتحانات</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة الدورات -->
+    <section class="course-list">
+        <div class="container">
+            <div class="courses-grid">
+                <!-- دورة A1 -->
+                <div class="course-card" data-category="beginner">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-a1.svg" alt="دورة A1">
+                        <span class="course-badge">للمبتدئين</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>دورة المستوى A1 للمبتدئين</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>30 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>دورة شاملة للمبتدئين تغطي أساسيات اللغة الألمانية من الصفر. تعلم النطق الصحيح، القواعد الأساسية، والمفردات اليومية.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$150</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة A2 -->
+                <div class="course-card" data-category="beginner">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-a2.svg" alt="دورة A2">
+                        <span class="course-badge">للمبتدئين</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>دورة المستوى A2</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>40 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>استكمال لدورة A1، تطوير مهارات المحادثة والاستماع والكتابة. التعامل مع مواقف الحياة اليومية باللغة الألمانية.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$180</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة B1 -->
+                <div class="course-card" data-category="intermediate">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-b1.svg" alt="دورة B1">
+                        <span class="course-badge">متوسط</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>دورة المستوى B1</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>50 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>تطوير مهارات المحادثة والفهم للمواضيع المألوفة. التعبير عن الآراء والخطط والأحلام بشكل واضح.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$220</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة B2 -->
+                <div class="course-card" data-category="intermediate">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-b2.svg" alt="دورة B2">
+                        <span class="course-badge">متوسط متقدم</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>دورة المستوى B2</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>60 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>تطوير مهارات التواصل بطلاقة في مواضيع متنوعة. فهم النصوص المعقدة والتعبير بوضوح عن وجهات النظر.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$250</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة C1 -->
+                <div class="course-card" data-category="advanced">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-c1.svg" alt="دورة C1">
+                        <span class="course-badge">متقدم</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>دورة المستوى C1</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>70 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات صغيرة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>إتقان اللغة الألمانية بمستوى متقدم. التعبير بطلاقة وتلقائية عن الأفكار المعقدة وفهم النصوص الصعبة.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$300</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة التحضير لامتحان Goethe -->
+                <div class="course-card" data-category="exam">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-goethe.svg" alt="دورة Goethe">
+                        <span class="course-badge">امتحانات</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>التحضير لامتحان Goethe</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>40 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات صغيرة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>دورة مكثفة للتحضير لامتحانات معهد جوته بجميع مستوياتها. تدريب على نماذج الامتحانات واستراتيجيات النجاح.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$280</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة التحضير لامتحان TestDaF -->
+                <div class="course-card" data-category="exam">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-testdaf.svg" alt="دورة TestDaF">
+                        <span class="course-badge">امتحانات</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>التحضير لامتحان TestDaF</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>50 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات صغيرة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>دورة متخصصة للتحضير لامتحان TestDaF المطلوب للدراسة في الجامعات الألمانية. تركيز على جميع مهارات الامتحان.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$320</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دورة محادثة -->
+                <div class="course-card" data-category="all">
+                    <div class="course-image" style="position: relative;">
+                        <img src="images/course-conversation.svg" alt="دورة محادثة">
+                        <span class="course-badge">محادثة</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>دورة المحادثة والتحدث</h3>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>20 ساعة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>فردي / مجموعات صغيرة</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-laptop"></i>
+                                <span>أونلاين / حضوري</span>
+                            </div>
+                        </div>
+                        <div class="course-description">
+                            <p>دورة مخصصة لتطوير مهارات المحادثة والتحدث باللغة الألمانية. تركيز على الطلاقة والنطق الصحيح والتعبير التلقائي.</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span>$200</span>
+                            </div>
+                            <a href="booking.html" class="btn primary-btn">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تفاصيل الدورات -->
+    <section class="course-details-section">
+        <div class="container">
+            <h2 class="section-title">تفاصيل الدورات</h2>
+            
+            <div class="course-details">
+                <h3>ما الذي تتضمنه جميع الدورات</h3>
+                <ul class="details-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>مواد تعليمية شاملة</strong> - كتب ومذكرات وتمارين مخصصة لكل مستوى
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>تقييم مستمر للتقدم</strong> - اختبارات دورية لقياس مستوى التقدم
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>واجبات منزلية</strong> - تمارين وأنشطة لتعزيز ما تم تعلمه
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>دعم مستمر</strong> - إمكانية التواصل مع المدرس خارج أوقات الدروس للاستفسارات
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>شهادة إتمام الدورة</strong> - عند اجتياز الاختبار النهائي
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="course-details">
+                <h3>مقارنة بين الدورات الفردية والجماعية</h3>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>نوع الدورة</th>
+                            <th>المميزات</th>
+                            <th>عدد الطلاب</th>
+                            <th>السعر</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>دروس فردية</td>
+                            <td>اهتمام شخصي كامل، سرعة تعلم مخصصة، مرونة في المواعيد</td>
+                            <td>1</td>
+                            <td>$30-50 / ساعة</td>
+                        </tr>
+                        <tr>
+                            <td>مجموعات صغيرة</td>
+                            <td>تفاعل مع الآخرين، تكلفة أقل، بيئة تعليمية تنافسية</td>
+                            <td>2-4</td>
+                            <td>$20-30 / ساعة</td>
+                        </tr>
+                        <tr>
+                            <td>مجموعات عادية</td>
+                            <td>تكلفة منخفضة، تفاعل اجتماعي أكبر</td>
+                            <td>5-8</td>
+                            <td>$15-20 / ساعة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="course-details">
+                <h3>طرق التدريس</h3>
+                <ul class="details-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>دروس أونلاين</strong> - عبر Zoom أو Skype، مرونة في المواعيد، توفير الوقت والجهد
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>دروس حضورية</strong> - في مقر المدرس أو في مكان متفق عليه، تفاعل مباشر وشخصي
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>دروس هجينة</strong> - مزيج من الدروس الأونلاين والحضورية حسب الحاجة والظروف
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>كم من الوقت يستغرق تعلم اللغة الألمانية؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>يختلف الوقت اللازم لتعلم اللغة الألمانية حسب عدة عوامل مثل خلفيتك اللغوية، وقت الدراسة المتاح، والهدف من التعلم. بشكل عام، يمكن الوصول إلى المستوى A1 خلال 2-3 أشهر بمعدل 4-6 ساعات أسبوعياً. للوصول إلى مستوى B2 (المطلوب للدراسة في الجامعات الألمانية)، قد يستغرق الأمر حوالي 12-18 شهراً من الدراسة المنتظمة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>هل يمكنني الانضمام إلى دورة وأنا لا أعرف أي شيء عن اللغة الألمانية؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>نعم بالتأكيد! دورات المستوى A1 مصممة خصيصاً للمبتدئين تماماً الذين ليس لديهم أي معرفة سابقة باللغة الألمانية. سنبدأ من الصفر ونتدرج في تعليم الأساسيات بطريقة منظمة وسهلة الفهم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>كيف أعرف المستوى المناسب لي؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>قبل التسجيل في أي دورة، سيتم إجراء اختبار تحديد مستوى مجاني لتقييم مستواك الحالي في اللغة الألمانية. بناءً على نتائج الاختبار، سأقدم لك توصية بالمستوى المناسب لك والدورة التي تناسب احتياجاتك وأهدافك.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>هل يمكنني تغيير موعد الدرس إذا كنت مشغولاً؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>نعم، أتفهم أن الظروف قد تتغير. يمكنك إعادة جدولة الدرس قبل 24 ساعة على الأقل من الموعد المحدد دون أي رسوم إضافية. إذا تم الإلغاء في وقت أقل من 24 ساعة، قد يتم احتساب رسوم الدرس.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>ما هي طرق الدفع المتاحة؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>أقبل مجموعة متنوعة من طرق الدفع لتسهيل العملية عليك، بما في ذلك: التحويل البنكي، PayPal، بطاقات الائتمان، والدفع النقدي (للدروس الحضورية فقط). يمكن الدفع لكل درس على حدة أو دفع رسوم الدورة كاملة مقدماً مع خصم 10%.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم دعوة للعمل -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" style="text-align: center; padding: 60px 0;">
+                <h2 style="margin-bottom: 20px; font-size: 2rem; color: var(--primary-color);">جاهز لبدء رحلة تعلم اللغة الألمانية؟</h2>
+                <p style="margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">احجز حصتك التجريبية المجانية الآن واكتشف كيف يمكنني مساعدتك في تحقيق أهدافك في تعلم اللغة الألمانية.</p>
+                <a href="booking.html" class="btn primary-btn">احجز حصة تجريبية مجانية</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>مدرس اللغة الألمانية</h3>
+                    <p>تعلم الألمانية بطريقة فعالة وممتعة</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">من أنا</a></li>
+                        <li><a href="courses.html">الدورات</a></li>
+                        <li><a href="booking.html">حجز حصة</a></li>
+                        <li><a href="testimonials.html">آراء الطلاب</a></li>
+                        <li><a href="blog.html">المدونة</a></li>
+                        <li><a href="contact.html">تواصل معي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معي</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:info@example.com">info@example.com</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/1234567890">+123 456 7890</a></li>
+                        <li><i class="fab fa-telegram"></i> <a href="https://t.me/username">@username</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>تابعني على</h4>
+                    <div class="social-icons">
+                        <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2023</span> جميع الحقوق محفوظة | مدرس اللغة الألمانية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // تفعيل فلترة الدورات
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const courseCards = document.querySelectorAll('.course-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة الفئة النشطة من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة الفئة النشطة للزر المضغوط
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    courseCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // تفعيل الأكورديون للأسئلة الشائعة
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', function() {
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
